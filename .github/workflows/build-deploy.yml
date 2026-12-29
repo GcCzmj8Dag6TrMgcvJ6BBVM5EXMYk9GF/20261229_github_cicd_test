@@ -30,7 +30,7 @@ jobs:
 
             # ビルドしたアーティファクトをアップロード
             - name: Upload artifact files
-              uses: actions/upload-pages-artifact@v6
+              uses: actions/upload-pages-artifact@v4
               with:
                 path: ./dist
         
