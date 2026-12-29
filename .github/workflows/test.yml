@@ -1,0 +1,30 @@
+name: Run Vitest And Check Coverage
+run-name: test coverage
+
+# プルリクエストの作成時に実行する
+on: [pull_request]
+
+# ワークフローで実行するジョブ定義
+jobs:
+    test:
+        # ジョブを実行するOS
+        runs-on: ubuntu-latest
+
+        steps:
+            # リポジトリをチェックアウトする
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            
+            # Node.jsを使用する
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: '26.x'
+            
+            # 依存関係をインストール
+            - name: Install dependencies
+              run: npm install
+            
+            # Vitestを実行
+            - name: Run vitest
+              run: npm run test
