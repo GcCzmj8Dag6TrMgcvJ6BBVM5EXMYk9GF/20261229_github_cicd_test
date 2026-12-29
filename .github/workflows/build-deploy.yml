@@ -1,0 +1,53 @@
+name: Build Application
+run-name: build and deploy
+on:
+    push:
+        branches:
+            - "main"
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            # リポジトリをチェックアウトする
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            # Node.jsを使用する
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: '26.x'
+            
+            # 依存関係をインストール
+            - name: Install dependencies
+              run: npm install
+
+            # ビルドを実行
+            - name: Run build
+              run: npm run build
+
+            # ビルドしたアーティファクトをアップロード
+            - name: Upload artifact files
+              uses: actions/upload-pages-artifact@v2
+              with:
+                path: ./dist
+        
+    deploy:
+        runs-on: ubuntu-latest
+
+        # GitHub Pagesのデプロイ権限を設定
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
+        
+        # ビルドが完了してから実行する
+        needs: build
+
+        steps:
+            # GitHub Pagesにデプロイ
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v3
